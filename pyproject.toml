@@ -1,0 +1,103 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semanticwer"
+version = "0.1.0"
+description = "SemanticWER: Meaning-Aware ASR Evaluation Toolkit for speech-to-LLM systems"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "SemanticWER Contributors" }]
+keywords = [
+    "asr", "speech recognition", "wer", "word error rate",
+    "nlp", "evaluation", "metrics", "llm", "semantic similarity",
+    "named entity recognition", "torchmetrics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+requires-python = ">=3.9"
+
+# Core dependencies — intentionally minimal for broad compatibility
+dependencies = [
+    "torch>=2.0",
+]
+
+[project.optional-dependencies]
+# Full install — recommended
+full = [
+    "sentence-transformers>=2.7",
+    "spacy>=3.7",
+    "rouge-score>=0.1.2",
+]
+
+# Semantic similarity only
+semantic = [
+    "sentence-transformers>=2.7",
+]
+
+# Entity scoring with spaCy
+spacy = [
+    "spacy>=3.7",
+]
+
+# Entity scoring with HuggingFace transformers
+hf = [
+    "transformers>=4.35",
+    "torch>=2.0",
+]
+
+# Task: ROUGE adapter
+rouge = [
+    "rouge-score>=0.1.2",
+]
+
+# Development / testing
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "sentence-transformers>=2.7",
+    "spacy>=3.7",
+    "rouge-score>=0.1.2",
+    "ruff>=0.1",
+    "mypy>=1.0",
+    "build",
+    "twine",
+]
+
+[project.scripts]
+semanticwer = "semanticwer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/semanticwer/semanticwer"
+Documentation = "https://semanticwer.readthedocs.io"
+Repository = "https://github.com/semanticwer/semanticwer"
+Issues = "https://github.com/semanticwer/semanticwer/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["semanticwer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
+
